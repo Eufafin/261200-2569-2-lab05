@@ -4,6 +4,15 @@ public class Mage extends BaseCharacter {
     }
 
     @Override
+    public void equipWeapon(Weapon weapon) {
+        if (weapon instanceof Wand) {
+            super.equipWeapon(weapon);
+        } else {
+            System.out.println("Mage ใช้ได้เฉพาะ Wand");
+        }
+    }
+
+    @Override
     public void useSpecialAbility(Character target) {
         castSpell(target);
     }

@@ -4,6 +4,15 @@ public class Berserker extends BaseCharacter {
     }
 
     @Override
+    public void equipWeapon(Weapon weapon) {
+        if (weapon instanceof Sword) {
+            super.equipWeapon(weapon);
+        } else {
+            System.out.println("Berserker ใช้ได้เฉพาะ Sword");
+        }
+    }
+
+    @Override
     public void useSpecialAbility(Character target) {
         strike(target);
     }

@@ -7,6 +7,7 @@ public abstract class BaseCharacter implements Character {
 
     protected int level;
     protected double runSpeed;
+    protected double baseAttackSpeed;
 
     protected Weapon weapon;
     protected Shield shield;
@@ -17,18 +18,19 @@ public abstract class BaseCharacter implements Character {
     protected Accessory gauntlet;
 
     public BaseCharacter(int hp, int mana, int level, double runSpeed) {
+        this(hp, mana, level, runSpeed, 10.0);
+    }
+
+    public BaseCharacter(int hp, int mana, int level, double runSpeed, double attackSpeed) {
         this.hp = hp;
         this.maxHP = hp;
-
         this.mana = mana;
         this.maxMana = mana;
-
         this.level = level;
         this.runSpeed = runSpeed;
-
+        this.baseAttackSpeed = attackSpeed;
         this.weapon = null;
         this.shield = null;
-
         this.necklace = null;
         this.cloak = null;
         this.belt = null;
@@ -92,7 +94,11 @@ public abstract class BaseCharacter implements Character {
 
     @Override
     public double getRunSpeed() {
-        double result = runSpeed;
+        return runSpeed;
+    }
+    @Override
+    public double getAttackSpeed() {
+        double result = baseAttackSpeed;
 
         if (necklace != null) {
             result += necklace.getBonusAttackSpeed();
@@ -106,8 +112,11 @@ public abstract class BaseCharacter implements Character {
         if (gauntlet != null) {
             result += gauntlet.getBonusAttackSpeed();
         }
+        if (weapon != null) {
+            result -= weapon.getSpeedDecrease();
+        }
 
-        return result;
+        return Math.max(0.0, result);
     }
 
     @Override
@@ -239,18 +248,21 @@ public abstract class BaseCharacter implements Character {
             shieldName = shield.getName();
         }
 
-        return "Class : " + getClass().getSimpleName()
+        return  "\n============================="
+                + "\nClass : " + getClass().getSimpleName()
                 + "\nHP : " + getHP() + "/" + getMaxHP()
                 + "\nMana : " + getMana() + "/" + getMaxMana()
                 + "\nLevel : " + getLevel()
                 + "\nRun speed : " + getRunSpeed()
+                + "\nAttack speed : " + getAttackSpeed()
                 + "\nShield : " + shieldName
                 + "\nWeapon : " + weaponName
                 + "\nAccessories"
                 + "\nNecklace : " + getAccessoryName(necklace)
                 + "\nCloak : " + getAccessoryName(cloak)
                 + "\nBelt : " + getAccessoryName(belt)
-                + "\nGauntlet : " + getAccessoryName(gauntlet);
+                + "\nGauntlet : " + getAccessoryName(gauntlet)
+                + "\n=============================";
     }
 
     private String getAccessoryName(Accessory accessory) {
@@ -261,7 +273,6 @@ public abstract class BaseCharacter implements Character {
         return accessory.getName();
     }
 
-    // รวมโบนัสความเสียหายเวทจากเครื่องประดับที่สวมอยู่
     protected int getBonusMagicDamage() {
         int result = 0;
 
