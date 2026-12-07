@@ -30,36 +30,43 @@ public class Main {
         Bow Ghoststring = new Bow("Ghoststring", 3, 38, 0.4);
         Bow Dragonstorm = new Bow("Dragonstorm", 4, 46, 1.0);
 
-        Wand Voidcaller = new Wand("Voidcaller", 1, 24, 0.3);
-        Wand AstralWand = new Wand("AstralWand", 2, 32, 0.5);
-        Wand Soulflare = new Wand("Soulflare", 3, 40, 0.7);
-        Wand EternityStaff = new Wand("EternityStaff", 4, 48, 0.8);
+        Wand Voidcaller = new Wand("Voidcaller", 1, 24, 20, 0.3);
+        Wand AstralWand = new Wand("AstralWand", 2, 32, 40, 0.5);
+        Wand Soulflare = new Wand("Soulflare", 3, 40, 60, 0.7);
+        Wand EternityStaff = new Wand("EternityStaff", 4, 48, 80, 0.8);
 
         Shield AegisOfDawn = new Shield("AegisOfDawn", 8);
         Shield Dragonwall = new Shield("Dragonwall", 12);
         Shield ObsidianBulwark = new Shield("ObsidianBulwark", 16);
         Shield Stormguard = new Shield("Stormguard", 20);
 
-        Berserker hero = new Berserker();
-        Mage enemy = new Mage();
 
-        hero.equipWeapon(Bloodreaver);
-        hero.equipAccessory(MoonSigil);
-        hero.equipAccessory(ShadowVeil);
-        hero.equipAccessory(RuneSash);
-        hero.equipAccessory(ThunderGrip);
+        //=========================================================================================================
 
-        hero.equipShield(AegisOfDawn);
+        Berserker berserker = new Berserker();
+        Mage mage = new Mage();
+        Archer archer = new Archer();
 
+        berserker.equipWeapon(Kingslayer);
+        mage.equipWeapon(Voidcaller);
+        archer.equipWeapon(Dragonstorm);
 
-        System.out.println(hero.getInfo());
+        berserker.equipShield(Stormguard);
+        berserker.equipAccessory(DragonHeart);
+        mage.equipAccessory(ShadowVeil);
+        archer.equipAccessory(SwiftfangBelt);
 
-        System.out.println("HP ฮีโร่: "
-                + hero.getHP() + "/" + hero.getMaxHP());
+        System.out.println(berserker.getInfo());
+        System.out.println(mage.getInfo());
+        System.out.println(archer.getInfo());
 
-        hero.strike(enemy);
+        berserker.attack(mage);
+        mage.useSpecialAbility(archer);
+        archer.useSpecialAbility(berserker);
 
-        System.out.println("HP ศัตรู: "
-                + enemy.getHP() + "/" + enemy.getMaxHP());
+        System.out.println("\n=== หลังต่อสู้ ===");
+        System.out.println(berserker.getInfo());
+        System.out.println(mage.getInfo());
+        System.out.println(archer.getInfo());
     }
 }

@@ -1,4 +1,5 @@
 public class Archer extends BaseCharacter {
+    int shot = 10;
     public Archer() {
         super(120, 50, 1, 15.0);
     }
@@ -17,13 +18,20 @@ public class Archer extends BaseCharacter {
     }
 
     public void rapidFire(Character target) {
-        int damage = 5;
 
-        if (weapon != null) {
-            damage = weapon.getDamage();
+        int damage = 10;
+        int manaCost = 40;
+
+        if (mana < manaCost) {
+            System.out.println("Mana ไม่พอ");
+            return;
         }
 
-        target.takeDamage(damage);
-        target.takeDamage(damage);
+        mana -= manaCost;
+
+        if (weapon != null) {
+            damage = (int) (shot * (1 + (0.05*weapon.getDamage())));
+        }
+            target.takeDamage(damage);
     }
 }

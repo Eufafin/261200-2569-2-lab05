@@ -3,13 +3,17 @@ public class Wand implements Weapon {
     private int level;
     private int damage;
     private double speedDecrease;
+    private int bonusMana;
 
-    public Wand(String name, int level, int damage, double speedDecrease) {
+    public Wand(String name, int level, int damage, int bonusMana, double speedDecrease) {
         this.name = name;
         this.level = level;
         this.damage = damage;
+        this.bonusMana = bonusMana;
         this.speedDecrease = speedDecrease;
     }
+
+    public int getBonusMana(){ return bonusMana; }
 
     @Override
     public String getName() {

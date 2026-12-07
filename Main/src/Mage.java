@@ -28,6 +28,9 @@ public class Mage extends BaseCharacter {
         mana -= manaCost;
 
         int damage = 25 + getBonusMagicDamage();
+        if (weapon != null) {
+            damage += weapon.getDamage();
+        }
         target.takeDamage(damage);
 
         System.out.println("Mage ใช้เวทมนตร์ ทำความเสียหาย " + damage);

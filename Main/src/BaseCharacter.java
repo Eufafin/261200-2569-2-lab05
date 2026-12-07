@@ -83,6 +83,10 @@ public abstract class BaseCharacter implements Character {
         if (gauntlet != null) {
             result += gauntlet.getBonusMana();
         }
+        if (weapon instanceof Wand) {
+            Wand wand = (Wand) weapon;
+            result += wand.getBonusMana();
+        }
 
         return result;
     }

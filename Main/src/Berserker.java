@@ -18,10 +18,18 @@ public class Berserker extends BaseCharacter {
     }
 
     public void strike(Character target) {
-        int damage = 15;
+        int damage = 10;
+        int manaCost = 25;
+
+        if (mana < manaCost) {
+            System.out.println("Mana ไม่พอ");
+            return;
+        }
+
+        mana -= manaCost;
 
         if (weapon != null) {
-            damage = weapon.getDamage() + 10;
+            damage += weapon.getDamage();
         }
 
         target.takeDamage(damage);
