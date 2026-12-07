@@ -1,0 +1,21 @@
+public class Archer extends BaseCharacter {
+    public Archer() {
+        super(120, 50, 1, 15.0);
+    }
+
+    @Override
+    public void useSpecialAbility(Character target) {
+        rapidFire(target);
+    }
+
+    public void rapidFire(Character target) {
+        int damage = 5;
+
+        if (weapon != null) {
+            damage = weapon.getDamage();
+        }
+
+        target.takeDamage(damage);
+        target.takeDamage(damage);
+    }
+}
